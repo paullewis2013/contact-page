@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflect · Paul Lewis</title>
+  <meta name="description" content="A moment before you scroll. Preview Reflect, an iPhone app that uses your front camera as a mirror before you open distracting apps.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://paullew.is/apps/Reflect/">
+  <link rel="icon" href="../reflect.png">
+  <meta property="og:title" content="Reflect · A moment before you scroll">
+  <meta property="og:description" content="Try a five-second preview of Reflect for iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://paullew.is/apps/reflect.png">
+  <meta property="og:url" content="https://paullew.is/apps/Reflect/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@pel_dev">
+  <link rel="stylesheet" href="../base.css">
+  <style>
+    header { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: 2rem 0; }
+    .store {
+      margin-left: auto;
+      padding: 0.5rem 1rem;
+      border: 1px solid #a0b8b455;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .store[aria-disabled] { color: var(--muted); }
+    @media (max-width: 540px) {
+      .store { width: 100%; justify-content: center; }
+    }
+    img { width: clamp(68px, 15vw, 92px); height: auto; border-radius: 22.5%; }
+    h1 { font-size: 1.7rem; line-height: 1.4; }
+    h2 { font: clamp(1.65rem, 5vw, 2.2rem)/1.2 Georgia, serif; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    .mirror {
+      margin: 1.75rem 0 0.75rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #b7d6ff38;
+      border-radius: 12px;
+      background:
+        linear-gradient(127deg, transparent 32%, #d9e8ff0b 32% 41%, transparent 41% 44%, #d9e8ff08 44% 46%, transparent 46%),
+        radial-gradient(ellipse at 30% -30%, #506883, transparent 80%),
+        linear-gradient(150deg, #1a2532, #0e111a);
+    }
+    .prompt { font: 1.45rem/1.4 Georgia, serif; color: white; margin: 0; }
+    .timer { display: grid; place-items: center; margin: 1.2rem auto; font: 300 2rem system-ui; }
+    .timer > * { grid-area: 1 / 1; }
+    svg { transform: rotate(-90deg); }
+    button {
+      color: white; background: #ffffff12; border: 1px solid #ffffff55;
+      padding: 0.7rem 1.2rem; font: inherit; font-size: 13px; border-radius: 2rem;
+      min-height: 44px; cursor: pointer;
+    }
+    button:hover { background: #ffffff22; }
+    .caption { font-size: 12px; text-align: center; text-wrap: balance; }
+    section { margin-top: 2.25rem; }
+    section h2 { font: inherit; color: var(--accent); }
+    footer { border-top: 1px solid #ffffff1a; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Sections">
+    <a href="../">← all apps</a>
+    <span aria-current="page">/ apps / Reflect</span>
+  </nav>
+  <main>
+    <header>
+      <img src="../reflect.png" width="384" height="384" alt="">
+      <div>
+        <h1>Reflect</h1>
+        <span class="status">iPhone · In development</span>
+      </div>
+      <!-- At launch, replace role and aria-disabled with the App Store href and update the label. -->
+      <a class="store" role="link" aria-disabled="true">App Store · Coming soon</a>
+    </header>
+    <h2>A moment before you scroll.</h2>
+    <p>Choose the apps you open on autopilot. When you try to open one, Screen Time offers a pause. Tap “Open Reflect” and your front camera becomes a mirror.</p>
+    <div class="mirror">
+      <p class="prompt">Take a look at yourself.</p>
+      <div class="timer" aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="white" stroke-width="3">
+          <circle cx="44" cy="44" r="41" opacity=".25"/>
+          <circle id="ring" cx="44" cy="44" r="41" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linecap="round"/>
+        </svg>
+        <span id="count">5</span>
+      </div>
+      <button type="button" hidden>Try a 5-second pause</button>
+    </div>
+    <p class="caption">This web preview doesn’t use your camera.</p>
+    <section>
+      <h2>/ make it yours</h2>
+      <p>Set a timer from 5 to 60 seconds and write your own reminder. Close the mirror early to keep your apps locked, or finish the countdown to unlock them for a few minutes.</p>
+    </section>
+    <section>
+      <h2>/ privacy</h2>
+      <p>Reflect shows a live preview on your iPhone. It never records, saves, or sends video.</p>
+    </section>
+    <a class="follow" href="https://x.com/pel_dev" rel="me">Follow @pel_dev for updates ↗</a>
+  </main>
+  <footer>
+    <span>Paul Lewis</span>
+    <a href="/">paullew.is</a>
+  </footer>
+  <script>
+    const button = document.querySelector('button');
+    const ring = document.getElementById('ring');
+    const count = document.getElementById('count');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = null;
+        count.textContent = '5';
+        ring.setAttribute('stroke-dashoffset', 100);
+        button.textContent = 'Try a 5-second pause';
+        return;
+      }
+      const start = performance.now();
+      button.textContent = 'Cancel pause';
+      function tick() {
+        const remaining = Math.max(0, 5000 - (performance.now() - start));
+        const seconds = Math.ceil(remaining / 1000);
+        count.textContent = seconds || '✓';
+        ring.setAttribute('stroke-dashoffset', reduced.matches ? seconds * 20 : remaining / 50);
+        if (remaining > 0) {
+          frame = requestAnimationFrame(tick);
+        } else {
+          frame = null;
+          button.textContent = 'Try again';
+        }
+      }
+      tick();
+    });
+  </script>
+</body>
+</html>

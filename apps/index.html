@@ -4,49 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps · Paul Lewis</title>
+  <meta name="description" content="Preview Reflect, an iPhone app that gives you a moment to pause before you scroll.">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://paullew.is/apps/">
+  <link rel="stylesheet" href="base.css">
   <style>
-    * { box-sizing: border-box; margin: 0; }
-    body {
-      --accent: #e8903a;
-      --muted: #a0b8b4;
-      background: #071c1a;
-      color: #eff6f4;
-      font: 14px/1.75 Consolas, Menlo, 'SF Mono', monospace;
-      max-width: 700px;
-      margin: auto;
-      padding: clamp(1rem, 6vh, 4rem) 1.4rem 2rem;
-    }
-    a { color: inherit; text-decoration: none; transition: color 0.15s; }
-    a:is(:hover, :focus-visible), .accent { color: var(--accent); }
-    nav, footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-    a { display: inline-flex; align-items: center; min-height: 44px; }
-    header { margin: clamp(2rem, 7vh, 4rem) 0 2rem; }
-    h1, h2 { font-weight: normal; }
-    h1 { font-size: 1.25rem; letter-spacing: 0.04em; }
-    p { color: var(--muted); margin-top: 0.5rem; text-wrap: balance; }
-    main {
-      padding: clamp(2.5rem, 9vh, 5rem) 1rem;
-      text-align: center;
+    article {
+      position: relative;
+      padding: clamp(1.25rem, 5vw, 2.25rem);
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      column-gap: 1.75rem;
+      align-items: start;
       border: 1px solid #e8903a47;
       border-radius: 5px;
       background: #0a211f;
     }
+    article img {
+      grid-row: 1 / 3;
+      width: 100%;
+      height: auto;
+      border-radius: 22.5%;
+      box-shadow: 0 0 0 1px #ffffff1a, 0 8px 20px #0003;
+    }
+    h2 { font-size: 1.45rem; line-height: 1.4; }
+    article:has(.preview:is(:hover, :focus-visible)) { border-color: var(--accent); }
+    .preview { color: var(--accent); font-size: 13px; margin: 0.75rem 1rem 0 0; }
+    .preview::after { content: ""; position: absolute; inset: 0; }
+    .follow { position: relative; color: var(--muted); }
+    article p { text-wrap: pretty; }
+    .tagline { color: #eff6f4; font: 1.35rem/1.4 Georgia, serif; margin-top: 1.25rem; }
+    @media (max-width: 560px) {
+      article { grid-template-columns: 68px 1fr; column-gap: 1rem; align-items: center; }
+      article img { grid-row: auto; }
+      .details { grid-column: 1 / -1; }
+    }
     .water {
-      position: relative;
+      text-align: center;
       overflow: hidden;
-      margin: 0 auto 1.5rem;
+      margin: 2rem auto 0;
       font-size: 13px;
       line-height: 1.45;
       color: #37776a;
@@ -66,10 +63,6 @@
         96% { transform: translateX(-3ch) scaleX(-1); }
       }
     }
-    h2 { font-size: clamp(1rem, 4vw, 1.25rem); }
-    .follow { margin-top: 1.25rem; color: var(--accent); font-size: 13px; }
-    .follow:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-    footer { margin-top: 2rem; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -82,14 +75,24 @@
     <p>Software, tools, and experiments I’m building.</p>
   </header>
   <main>
+    <article id="reflect" aria-labelledby="reflect-name">
+      <img src="reflect.png" width="384" height="384" alt="Reflect’s hourglass-shaped mirror">
+      <div>
+        <h2 id="reflect-name">Reflect</h2>
+        <span class="status">iPhone · In development</span>
+      </div>
+      <div class="details">
+        <p class="tagline">A moment before you scroll.</p>
+        <p>Reflect turns your iPhone’s front camera into a mirror for a few seconds before you open a distracting app.</p>
+        <a class="preview" href="Reflect/" aria-label="Preview Reflect">Preview app →</a>
+        <a class="follow" href="https://x.com/pel_dev" rel="me">Follow @pel_dev ↗</a>
+      </div>
+    </article>
     <div class="water" aria-hidden="true">
       <pre>  ~~~       ·      ~~     </pre>
       <span class="fish">&gt;&lt;(<span>((</span>°&gt;</span>
       <pre>     ·   ~~         ~~~~  </pre>
     </div>
-    <h2>Something’s brewing.</h2>
-    <p>My first apps will appear here.</p>
-    <a class="follow" href="https://x.com/pel_dev" rel="me">Follow @pel_dev on X ↗</a>
   </main>
   <footer>
     <span>Paul Lewis</span>

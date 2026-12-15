@@ -28,8 +28,11 @@ apple-touch-icon.png / icon-*.png / site.webmanifest — home-screen icons
 preview.command   double-click to preview the site locally (macOS)
 smoke.js          `node smoke.js` — executes the page under mocks; run before pushing
 apps/
-  index.html      Apps placeholder linked from home. When the first app ships,
-                  remove noindex and add /apps/ to sitemap.xml and llms.txt.
+  index.html      Reflect preview linked from home. When the first app ships,
+                  remove noindex and list both pages in sitemap.xml and llms.txt.
+  base.css        Shared layout and typography for the Apps section
+  Reflect/        Product page with a camera-free countdown demo
+  reflect.png     Web copy of the Reflect iPhone icon
 about/
   index.html      about page — PLACEHOLDER lorem ipsum for now, so it's noindex, not in
                   the sitemap and not linked from home (the file's head says what to undo)
