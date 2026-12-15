@@ -92,6 +92,29 @@
     /* Offscreen WebGL render target — tiny, never visible */
     #glcanvas { display: none; }
 
+    /* Keep the same link available above both the pond and the static fallback. */
+    #sections-nav {
+      position: fixed;
+      z-index: 51;
+      top: clamp(0.5rem, 2vw, 1.25rem);
+      right: clamp(0.5rem, 2vw, 1.25rem);
+      font: 12px Consolas, Menlo, monospace;
+      letter-spacing: 0.1em;
+    }
+    #sections-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.8rem;
+      color: #e3ecea;
+      text-decoration: none;
+      text-shadow: 0 1px 3px #071c1a, 0 0 6px #071c1a;
+      background: radial-gradient(ellipse, #071c1add 25%, transparent 72%);
+      transition: color 0.15s;
+    }
+    #sections-nav span { margin-right: 0.5em; color: #e8903a; }
+    #sections-nav a:is(:hover, :focus-visible) { color: #e8903a; }
+
     /* Controls overlay (toggled with '?') */
     #controls {
       position: fixed;
@@ -360,6 +383,9 @@
 </head>
 <body>
   <div id="loader"></div>
+  <nav id="sections-nav" aria-label="Sections">
+    <a href="apps/"><span aria-hidden="true">/</span>apps</a>
+  </nav>
   <!-- The page's text content, in the served HTML for search engines, LLM
        crawlers and screen readers. Visible without JS or if the pond fails to
        start; visually hidden (not removed) while the pond runs. -->
